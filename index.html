@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo Presente</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Container principal -->
+    <div id="universe-container">
+        
+        <!-- Fase 1: Introdução Cinematográfica -->
+        <div id="intro-phase" class="phase active">
+            <canvas id="stars-canvas"></canvas>
+            <div id="intro-text" class="text-container">
+                <h1 id="typing-text"></h1>
+            </div>
+            <button id="enter-universe" class="magic-button">
+                <span class="button-text">✨ tocar o universo</span>
+            </button>
+        </div>
+
+        <!-- Fase 2: Jardim de Estrelas Interativas -->
+        <div id="garden-phase" class="phase">
+            <canvas id="garden-canvas"></canvas>
+            <div class="garden-ui">
+                <div class="instructions">
+                    <p>Clique nas estrelas para criar magia</p>
+                    <p class="sub-instruction">Cada estrela guarda um segredo...</p>
+                </div>
+                <div id="star-counter" class="counter">
+                    <span class="counter-number">0</span>
+                    <span class="counter-text">estrelas tocadas</span>
+                </div>
+                <div id="love-messages" class="messages-container"></div>
+            </div>
+        </div>
+
+        <!-- Fase 3: Mensagem Final Especial -->
+        <div id="final-phase" class="phase">
+            <div class="final-background">
+                <canvas id="final-canvas"></canvas>
+            </div>
+            <div class="final-content">
+                <div class="final-text-container">
+                    <div id="heart-formation-text" class="heart-messages">
+                        <!-- Mensagens serão inseridas dinamicamente -->
+                    </div>
+                </div>
+                <div class="floating-hearts-container" id="floating-hearts">
+                    <!-- Corações flutuantes serão inseridos dinamicamente -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

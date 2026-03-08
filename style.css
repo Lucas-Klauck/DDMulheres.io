@@ -1,0 +1,563 @@
+/* Reset e Configurações Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Playfair Display', serif;
+    overflow: hidden;
+    background: #0f172a;
+    color: #ffffff;
+    height: 100vh;
+    position: relative;
+}
+
+/* Container Principal */
+#universe-container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+/* Sistema de Fases */
+.phase {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+    pointer-events: none;
+}
+
+.phase.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Canvas para estrelas */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* FASE 1 - INTRODUÇÃO CINEMATOGRÁFICA */
+#intro-phase {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(ellipse at center, #1e293b 0%, #0f172a 100%);
+}
+
+#intro-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+}
+
+#typing-text {
+    font-size: clamp(1.2rem, 3.5vw, 2rem);
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    min-height: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    padding: 0 20px;
+    text-align: center;
+    max-width: 90vw;
+}
+
+/* Efeito de digitação */
+.typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.2em;
+    background: #ffffff;
+    animation: blink 1s infinite;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Botão Mágico */
+.magic-button {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
+    border: none;
+    padding: 20px 40px;
+    border-radius: 50px;
+    color: white;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+    box-shadow: 0 10px 30px rgba(167, 139, 250, 0.4);
+    z-index: 20;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+}
+
+.magic-button.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.magic-button:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+}
+
+.magic-button:active {
+    transform: translate(-50%, -50%) scale(0.98);
+}
+
+.button-text {
+    display: inline-block;
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+    50% { text-shadow: 0 0 20px rgba(255, 255, 255, 1); }
+}
+
+/* FASE 2 - JARDIM DE ESTRELAS */
+#garden-phase {
+    background: radial-gradient(ellipse at bottom, #1e293b 0%, #0f172a 100%);
+}
+
+.garden-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.instructions {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.sub-instruction {
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    margin-top: 10px;
+    opacity: 0.7;
+}
+
+.counter {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.counter-number {
+    display: block;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: bold;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.counter-text {
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    opacity: 0.8;
+}
+
+/* Container para mensagens de amor */
+.messages-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.love-message {
+    position: absolute;
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.9), rgba(244, 114, 182, 0.9));
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    text-align: center;
+    max-width: 280px;
+    box-shadow: 0 8px 25px rgba(167, 139, 250, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+    transition: all 0.5s ease;
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    font-family: 'Poppins', sans-serif;
+}
+
+.love-message.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.love-message.hide {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+}
+
+.next-button {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    color: white;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+    pointer-events: all;
+    box-shadow: 0 8px 25px rgba(240, 147, 251, 0.4);
+}
+
+.next-button.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.next-button:hover {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 12px 35px rgba(240, 147, 251, 0.6);
+}
+
+.hidden {
+    display: none;
+}
+
+/* FASE 3 - MENSAGEM FINAL */
+#final-phase {
+    background: radial-gradient(ellipse at center, #1e293b 0%, #0f172a 50%, #334155 100%);
+}
+
+.final-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.final-content {
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.final-text-container {
+    text-align: center;
+    max-width: 800px;
+    animation: fadeInUp 2s ease;
+}
+
+/* Mensagens da formação do coração */
+.heart-messages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(15px, 4vw, 30px);
+    padding: 20px 10px;
+}
+
+.heart-message {
+    font-size: clamp(1rem, 3vw, 2rem);
+    font-weight: 500;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(167, 139, 250, 0.8);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+    font-family: 'Playfair Display', serif;
+    line-height: 1.3;
+    padding: 0 10px;
+    text-align: center;
+    max-width: 90vw;
+}
+
+.heart-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.heart-message.signature {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: #a78bfa;
+    font-weight: 400;
+    margin-top: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Corações flutuantes */
+.floating-hearts-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-heart-emoji {
+    position: absolute;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    animation: floatUp 8s ease-in-out infinite;
+    opacity: 0;
+    bottom: -50px;
+}
+
+.floating-heart-emoji.active {
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        bottom: -50px;
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        bottom: 100vh;
+        opacity: 0;
+        transform: translateX(50px) rotate(15deg);
+    }
+}
+
+/* Animações para mensagem final */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .instructions {
+        top: 5%;
+        padding: 0 15px;
+        font-size: 0.9rem;
+    }
+    
+    .sub-instruction {
+        font-size: 0.8rem;
+        margin-top: 5px;
+    }
+    
+    .counter {
+        top: 10px;
+        right: 15px;
+    }
+    
+    .counter-number {
+        font-size: 1.5rem;
+    }
+    
+    .counter-text {
+        font-size: 0.7rem;
+    }
+    
+    .final-text-container {
+        padding: 0 15px;
+        max-width: 95%;
+    }
+    
+    .love-message {
+        max-width: 200px;
+        padding: 10px 15px;
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+}
+
+@media (max-width: 480px) {
+    .instructions {
+        top: 3%;
+        padding: 0 10px;
+        font-size: 0.8rem;
+    }
+    
+    .sub-instruction {
+        font-size: 0.7rem;
+    }
+    
+    .counter {
+        top: 5px;
+        right: 10px;
+    }
+    
+    .counter-number {
+        font-size: 1.2rem;
+    }
+    
+    .counter-text {
+        font-size: 0.6rem;
+    }
+    
+    .love-message {
+        max-width: 180px;
+        padding: 8px 12px;
+        font-size: 0.75rem;
+    }
+    
+    .magic-button {
+        padding: 15px 25px;
+        font-size: 0.9rem;
+        top: 65%;
+    }
+    
+    .heart-message {
+        font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    }
+    
+    .heart-message.signature {
+        font-size: clamp(0.8rem, 2vw, 1rem);
+    }
+    
+    .heart-messages {
+        gap: 15px;
+        padding: 15px 5px;
+    }
+}
+
+@media (max-width: 360px) {
+    .instructions {
+        font-size: 0.7rem;
+        padding: 0 8px;
+    }
+    
+    .sub-instruction {
+        font-size: 0.6rem;
+    }
+    
+    .counter-number {
+        font-size: 1rem;
+    }
+    
+    .counter-text {
+        font-size: 0.5rem;
+    }
+    
+    .love-message {
+        max-width: 160px;
+        padding: 6px 10px;
+        font-size: 0.7rem;
+    }
+    
+    .magic-button {
+        padding: 12px 20px;
+        font-size: 0.8rem;
+        top: 70%;
+    }
+    
+    #typing-text {
+        font-size: clamp(1rem, 2.8vw, 1.5rem);
+        min-height: 2rem;
+        padding: 0 15px;
+    }
+    
+    .heart-message {
+        font-size: clamp(0.8rem, 2.2vw, 1rem);
+    }
+    
+    .heart-message.signature {
+        font-size: clamp(0.7rem, 1.8vw, 0.9rem);
+    }
+    
+    .heart-messages {
+        gap: 12px;
+        padding: 10px 5px;
+    }
+}
+
+@media (max-height: 600px) {
+    .magic-button {
+        top: 70%;
+    }
+    
+    .instructions {
+        top: 3%;
+    }
+    
+    .counter {
+        top: 5px;
+    }
+}
+
+@media (max-height: 500px) {
+    .magic-button {
+        top: 75%;
+        padding: 12px 20px;
+    }
+    
+    .instructions {
+        top: 2%;
+        font-size: 0.8rem;
+    }
+    
+    .sub-instruction {
+        font-size: 0.7rem;
+        margin-top: 3px;
+    }
+}
+
+/* Efeitos de acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
